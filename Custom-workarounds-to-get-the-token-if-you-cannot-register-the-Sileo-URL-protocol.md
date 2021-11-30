@@ -56,4 +56,4 @@ curl -X POST -b $COOKIESTXT -d "udid=$UDID" -d "model=$MODEL" "https://chariz.co
 ```
 Even with the same UDID and model, Chariz returns a new token and invalidates old ones every request, so don't overdo it.
 ### Dynastic
-[The common method](#what-works-sometimes) works, but you need to add your device to Dynastic and give it a name first. I recommend doing this on your actual iDevice, as Dynastic checks for your user agent.
+Login to Dynastic on your iPhone, give it a name, then run [the common method](#what-works-sometimes)
