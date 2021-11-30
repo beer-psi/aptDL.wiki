@@ -1,12 +1,14 @@
 # Prerequisites
 - Your iDevice's UDID
+- `bash` or `zsh`
 - `curl`, `grep`
 - [Can read URL query strings](https://en.wikipedia.org/wiki/Query_string)
 # Dumping cookies
-Use the cookies.txt extension (Chrome/Firefox) and dump cookies while logged into your repo
+Use the cookies.txt extension (Chrome/Firefox) and dump cookies while logged into your repo in your browser.
 
 You can dump all cookies, but it's probably best to just dump for the repo's website.
 # What works (sometimes)
+From personal testing, this has worked without issues on Packix and Twickd. Other repos either haven't been tested, or have exceptions listed [here.](#exceptions)
 ### Setup
 ```
 UDID="YOUR_DEVICE_UDID"
@@ -26,7 +28,7 @@ curl -v -A "$USERAGENT" -b "$COOKIESTXT" "${PAYMENT_ENDPOINT%/}/authenticate?udi
 sileo://authentication_success?token=f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2&payment_secret=jr38tgh9t832gew89gt3j8y4hjgmf92r1jt38gfhrq5jtwyhsgfekart0gh9fet8yhrgw89e3qw6h4gfn5ty5hgrfgh34ty5894g
 ```
 What we're interested in is the token, which in this case is `f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2`
-# Weird exceptions
+# Exceptions
 ### Chariz
 You need to send a POST request to the authentication URL, this is to simulate pressing the "Link to Sileo" button:
 Run the setup block, then this command:
