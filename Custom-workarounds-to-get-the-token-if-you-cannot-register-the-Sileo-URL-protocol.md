@@ -48,7 +48,7 @@ sileo://authentication_success?token=f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b
 What we're interested in is the token, which in this case is `f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2`
 # Exceptions
 ### Chariz
-You need to send a POST request to the authentication URL, this is to simulate pressing the "Link to Sileo" button:
+You need to send a POST request to the authentication URL, simulating pressing the "Link to Sileo" button:
 Run the setup block, then this command:
 ```
 curl -X POST -b $COOKIESTXT -d "udid=$UDID" -d "model=$MODEL" "https://chariz.com/api/sileo/authenticate?udid=$UDID&model=$MODEL" | \
