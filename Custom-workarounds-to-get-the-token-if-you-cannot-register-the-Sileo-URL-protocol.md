@@ -13,7 +13,7 @@ First three commands can be skipped if you are doing multiple runs for different
 
 Setting the cookiejar's location can also be skip if you dumped all websites and you're logged in to all the repos.
 <details>
-  <summary>bash or zsh</summary>
+  <summary>bash/zsh</summary>
 
   ```bash
   # Copy and paste this verbatim
@@ -65,10 +65,25 @@ Setting the cookiejar's location can also be skip if you dumped all websites and
 
 ### The actual command
 Make a request to the repo's API, then capture the Sileo URL:
-```
-curl -v -A "$USERAGENT" -b "$COOKIESTXT" "$PAYMENT_ENDPOINT/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
-    grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
-```
+<details>
+  <summary>bash/zsh</summary>
+
+  ```bash
+  curl -v -A "$USERAGENT" -b "$COOKIESTXT" "$PAYMENT_ENDPOINT/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
+      grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
+  ```
+</details>
+
+<details>
+  <summary>powershell</summary>
+
+  ```powershell
+  curl -v -A "$USERAGENT" -b "$COOKIESTXT" "$PAYMENT_ENDPOINT/authenticate?udid=$UDID&model=$MODEL" 2>&1 | `
+      grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
+  ```
+</details>
+
+
 ### What these commands return
 ```
 sileo://authentication_success?token=f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2&payment_secret=jr38tgh9t832gew89gt3j8y4hjgmf92r1jt38gfhrq5jtwyhsgfekart0gh9fet8yhrgw89e3qw6h4gfn5ty5hgrfgh34ty5894g
@@ -79,10 +94,24 @@ What we're interested in is the token, which in this case is `f2ca1bb6c7e907d06d
 You need to send a POST request to the authentication URL, simulating pressing the "Link to Sileo" button:
 
 Run the setup block, then this command:
-```
-curl -X POST -b $COOKIESTXT -d "udid=$UDID" -d "model=$MODEL" "https://chariz.com/api/sileo/authenticate?udid=$UDID&model=$MODEL" | \
-    grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
-```
+<details>
+  <summary>bash/zsh</summary>
+
+  ```bash
+  curl -X POST -b $COOKIESTXT -d "udid=$UDID" -d "model=$MODEL" "https://chariz.com/api/sileo/authenticate?udid=$UDID&model=$MODEL" | \
+      grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
+  ```
+</details>
+
+<details>
+  <summary>powershell</summary>
+
+  ```powershell
+  curl -X POST -b $COOKIESTXT -d "udid=$UDID" -d "model=$MODEL" "https://chariz.com/api/sileo/authenticate?udid=$UDID&model=$MODEL" | `
+      grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
+  ```
+</details>
+
 Even with the same UDID and model, Chariz returns a new token and invalidates old ones every request, so don't overdo it.
 ### Dynastic
 Login to Dynastic on your iDevice, link the device, give it a name, then run [the common method.](#what-works-sometimes)
