@@ -69,7 +69,7 @@ Make a request to the repo's API, then capture the Sileo URL:
 curl -v -A "$USERAGENT" -b "$COOKIESTXT" "$PAYMENT_ENDPOINT/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
     grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
 ```
-# What these command returns
+### What these commands return
 ```
 sileo://authentication_success?token=f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2&payment_secret=jr38tgh9t832gew89gt3j8y4hjgmf92r1jt38gfhrq5jtwyhsgfekart0gh9fet8yhrgw89e3qw6h4gfn5ty5hgrfgh34ty5894g
 ```
