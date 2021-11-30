@@ -37,6 +37,7 @@ From personal testing, this has worked without issues on Packix and Twickd. Othe
 </details>
 
 ### The actual command
+Make a request to the repo's API, then capture the Sileo URL:
 ```
 curl -v -A "$USERAGENT" -b "$COOKIESTXT" "$PAYMENT_ENDPOINT/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
     grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
