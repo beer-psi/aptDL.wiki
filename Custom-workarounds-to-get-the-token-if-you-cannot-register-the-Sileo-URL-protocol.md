@@ -1,6 +1,5 @@
 # Prerequisites
 - Your iDevice's UDID
-- `bash` or `zsh`
 - `curl`, `grep`
 - [Can read URL query strings](https://en.wikipedia.org/wiki/Query_string)
 # Dumping cookies
@@ -9,18 +8,37 @@ Use the cookies.txt extension (Chrome/Firefox) and dump cookies while logged int
 You can dump all cookies, but it's probably best to just dump for the repo's website.
 # What works (sometimes)
 From personal testing, this has worked without issues on Packix and Twickd. Other repos either haven't been tested, or have exceptions listed [here.](#exceptions)
-### Setup
-```
-UDID="YOUR_DEVICE_UDID"
-MODEL="YOUR_DEVICE"IDENTIFIER"
-USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.5 Mobile/15E148 Snapchat/10.77.5.59 (like Safari/604.1)"
-COOKIESTXT="/path/to/cookies.txt"
-REPO="YOUR_REPO"
-PAYMENT_ENDPOINT=$(curl "${REPO%/}/payment_endpoint")
-```
+### Setting up variables
+<details>
+  <summary>bash or zsh</summary>
+
+  ```bash
+  UDID="YOUR_DEVICE_UDID"
+  MODEL="YOUR_DEVICE_IDENTIFIER"
+  USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.5 Mobile/15E148 Snapchat/10.77.5.59 (like Safari/604.1)"
+  COOKIESTXT="/path/to/cookies.txt"
+  REPO="YOUR_REPO"
+  PAYMENT_ENDPOINT=$(curl "${REPO%/}/payment_endpoint")
+  PAYMENT_ENDPOINT=${PAYMENT_ENDPOINT%/}
+  ```
+</details>
+
+<details>
+  <summary>powershell</summary>
+
+  ```powershell
+  UDID="YOUR_DEVICE_UDID"
+  MODEL="YOUR_DEVICE_IDENTIFIER"
+  USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.5 Mobile/15E148 Snapchat/10.77.5.59 (like Safari/604.1)"
+  COOKIESTXT="/path/to/cookies.txt"
+  REPO="YOUR_REPO".TrimEnd('/')
+  PAYMENT_ENDPOINT=(curl "$REPO/payment_endpoint").TrimEnd('/')
+  ```
+</details>
+
 ### The actual command
 ```
-curl -v -A "$USERAGENT" -b "$COOKIESTXT" "${PAYMENT_ENDPOINT%/}/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
+curl -v -A "$USERAGENT" -b "$COOKIESTXT" "$PAYMENT_ENDPOINT/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
     grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
 ```
 # What these command returns
