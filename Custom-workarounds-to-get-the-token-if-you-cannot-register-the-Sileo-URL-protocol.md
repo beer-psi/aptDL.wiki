@@ -19,7 +19,7 @@ Setting the cookiejar's location can also be skip if you dumped all websites and
   # Copy and paste this verbatim
   USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.5 Mobile/15E148 (like Safari/604.1)"
 
-  # Your iDevice's UDID, get it from idevice_id or the System Info Tweak. You can probably use a fake UDID, but I haven't tested that
+  # Your iDevice's UDID, get it from idevice_id or the System Info tweak. You can probably use a fake UDID, but I haven't tested that
   UDID="YOUR_DEVICE_UDID" 
   
   # iPhone10,5 for example
@@ -44,9 +44,9 @@ Setting the cookiejar's location can also be skip if you dumped all websites and
 
   ```powershell
   # Copy and paste this verbatim
-  $USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.5 Mobile/15E148 Snapchat/10.77.5.59 (like Safari/604.1)"
+  $USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.5 Mobile/15E148 (like Safari/604.1)"
 
-  # Your iDevice's UDID, get it from idevice_id or the System Info Tweak. You can probably use a fake UDID, but I haven't tested that
+  # Your iDevice's UDID, get it from idevice_id or the System Info tweak. You can probably use a fake UDID, but I haven't tested that
   $UDID="YOUR_DEVICE_UDID" 
 
   # iPhone10,5 for example
