@@ -10,6 +10,8 @@ You can dump all cookies, but it's probably best to just dump for the repo's web
 From personal testing, this has worked without issues on Packix and Twickd. Other repos either haven't been tested, or have exceptions listed [here.](#exceptions)
 ### Setting up variables
 First three commands can be skipped if you are doing multiple runs for different repos in the same shell instance.
+
+Setting the cookiejar's location can also be skip if you dumped all websites and you're logged in to all the repos.
 <details>
   <summary>bash or zsh</summary>
 
