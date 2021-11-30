@@ -7,6 +7,7 @@ Use the cookies.txt extension (Chrome/Firefox) and dump cookies while logged int
 
 You can dump all cookies, but it's probably best to just dump for the repo's website.
 # What works (sometimes)
+### Setup
 ```
 UDID="YOUR_DEVICE_UDID"
 MODEL="YOUR_DEVICE"IDENTIFIER"
@@ -14,6 +15,9 @@ USERAGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 13_3_1 like Mac OS X) AppleWebKit/
 COOKIESTXT="/path/to/cookies.txt"
 REPO="YOUR_REPO"
 PAYMENT_ENDPOINT=$(curl "${REPO%/}/payment_endpoint")
+```
+### The actual command
+```
 curl -v -A "$USERAGENT" -b "$COOKIESTXT" "${PAYMENT_ENDPOINT%/}/authenticate?udid=$UDID&model=$MODEL" 2>&1 | \
     grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
 ```
@@ -22,4 +26,12 @@ curl -v -A "$USERAGENT" -b "$COOKIESTXT" "${PAYMENT_ENDPOINT%/}/authenticate?udi
 sileo://authentication_success?token=f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2&payment_secret=jr38tgh9t832gew89gt3j8y4hjgmf92r1jt38gfhrq5jtwyhsgfekart0gh9fet8yhrgw89e3qw6h4gfn5ty5hgrfgh34ty5894g
 ```
 What we're interested in is the token, which in this case is `f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2`
-
+# Weird exceptions
+### Chariz
+Run the setup, then this command:
+```
+curl -X POST -b $COOKIESTXT -d "udid=$UDID" -d "model=$MODEL" "https://chariz.com/api/sileo/authenticate?udid=$UDID&model=$MODEL" | \
+    grep -Eo -m 1 "sileo:\/\/[a-zA-Z0-9.\/?=_%:|&;-]*"
+```
+## Dynastic
+[The common method](#what-works-sometimes) works, but you need to add your device to Dynastic and give it a name first. I recommend doing this on your actual iDevice, as Dynastic checks for your UA
