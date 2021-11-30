@@ -9,6 +9,7 @@ You can dump all cookies, but it's probably best to just dump for the repo's web
 # What works (sometimes)
 From personal testing, this has worked without issues on Packix and Twickd. Other repos either haven't been tested, or have exceptions listed [here.](#exceptions)
 ### Setting up variables
+First three commands can be skipped if you are doing multiple runs for different repos in the same shell instance.
 <details>
   <summary>bash or zsh</summary>
 
@@ -22,6 +23,7 @@ From personal testing, this has worked without issues on Packix and Twickd. Othe
   # iPhone10,5 for example
   MODEL="YOUR_DEVICE_IDENTIFIER"
 
+  # Path to the cookiejar you dumped
   COOKIESTXT="/path/to/cookies.txt" 
 
   # The repo you want to authenticate with, must have "https://" at the start 
